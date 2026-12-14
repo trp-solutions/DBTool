@@ -469,7 +469,7 @@ class DefinitionDiff {
 	private static $default_collations = [];
 	private static function query_default_collation($charset, $try_synonyms = true){
 		if(!array_key_exists($charset, self::$default_collations)){
-			$query = \DB::sql("SHOW CHARACTER SET WHERE Charset = '$charset'");
+			$query = DB::sql("SHOW CHARACTER SET WHERE Charset = '$charset'");
 			if($query->num_rows == 1){
 				$default_collations[$charset] = $query->fetch_assoc()['Default collation'];
 			} elseif($try_synonyms) {
@@ -488,7 +488,7 @@ class DefinitionDiff {
 	}
 
 	private static function query_variable($variable){
-		$query = \DB::sql("SHOW VARIABLES LIKE '$variable';");
+		$query = DB::sql("SHOW VARIABLES LIKE '$variable';");
 		return $query->num_rows ? $query->fetch_array()[1] : null;
 	}
 

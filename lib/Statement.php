@@ -177,13 +177,13 @@ class Statement implements \JsonSerializable {
 			return "0";
 		} elseif($type->is_text()) {
 			return "''";
-		} elseif($type == \SQLType::Date){
+		} elseif($type == DataType\SQLType::Date){
 			return "'0000-00-00'";
-		} elseif($type == \SQLType::Time){
+		} elseif($type == DataType\SQLType::Time){
 			return "'00:00.00'";
-		} elseif($type == \SQLType::Datetime || $type == \SQLType::Timestamp){
+		} elseif($type == DataType\SQLType::Datetime || $type == DataType\SQLType::Timestamp){
 			return "'0000-00-00 00:00.00'";
-		} elseif($type == \SQLType::Year){
+		} elseif($type == DataType\SQLType::Year){
 			return "'00:00.00'";
 		} else {
 			return $type->zero_value();
